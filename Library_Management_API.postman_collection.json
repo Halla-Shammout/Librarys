@@ -1,0 +1,2148 @@
+{
+    "info": {
+        "name": "Library Management API",
+        "description": "مجموعة مسارات نظام إدارة المكتبات.\nالمتغيرات: base_url و token و locale.\nبعد تسجيل الدخول يُحفظ التوكن تلقائياً.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{token}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8000"
+        },
+        {
+            "key": "token",
+            "value": ""
+        },
+        {
+            "key": "locale",
+            "value": "ar"
+        },
+        {
+            "key": "library_id",
+            "value": "1"
+        },
+        {
+            "key": "branch_id",
+            "value": "1"
+        },
+        {
+            "key": "book_id",
+            "value": "1"
+        },
+        {
+            "key": "order_id",
+            "value": "1"
+        },
+        {
+            "key": "order_item_id",
+            "value": "1"
+        },
+        {
+            "key": "copy_id",
+            "value": "1"
+        },
+        {
+            "key": "order_item_copy_id",
+            "value": "1"
+        },
+        {
+            "key": "notification_id",
+            "value": "00000000-0000-0000-0000-000000000000"
+        },
+        {
+            "key": "pickup_token",
+            "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+            "key": "return_token",
+            "value": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+    ],
+    "item": [
+        {
+            "name": "App API (الزائر والمستعير)",
+            "item": [
+                {
+                    "name": "Auth",
+                    "item": [
+                        {
+                            "name": "Register",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/auth/register?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "auth",
+                                        "register"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"first_name\": \"سارة\",\n    \"last_name\": \"أحمد\",\n    \"phone\": \"0935000001\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"locale\": \"ar\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Verify Registration",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/auth/verify-registration?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "auth",
+                                        "verify-registration"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"phone\": \"0935000001\",\n    \"code\": \"123456\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            },
+                            "event": [
+                                {
+                                    "listen": "test",
+                                    "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                            "const json = pm.response.json();",
+                                            "if (json.token) {",
+                                            "    pm.collectionVariables.set(\"token\", json.token);",
+                                            "}"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Login",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/auth/login?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "auth",
+                                        "login"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"phone\": \"0935468976\",\n    \"password\": \"password123\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            },
+                            "event": [
+                                {
+                                    "listen": "test",
+                                    "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                            "const json = pm.response.json();",
+                                            "if (json.token) {",
+                                            "    pm.collectionVariables.set(\"token\", json.token);",
+                                            "}"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Logout",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/auth/logout?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "auth",
+                                        "logout"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Catalog",
+                    "item": [
+                        {
+                            "name": "List Libraries",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries?locale={{locale}}&search=&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Show Library",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "List Branches",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}/branches?locale={{locale}}&search=&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "branches"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Nearest Branch",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}/branches/nearest?locale={{locale}}&latitude=33.5138&longitude=36.2765",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "branches",
+                                        "nearest"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "latitude",
+                                            "value": "33.5138"
+                                        },
+                                        {
+                                            "key": "longitude",
+                                            "value": "36.2765"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Show Branch",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}/branches/{{branch_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "branches",
+                                        "{{branch_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "List Books",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}/books?locale={{locale}}&search=&category_id=&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "books"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "category_id",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "Show Book",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}/books/{{book_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "books",
+                                        "{{book_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        },
+                        {
+                            "name": "List Categories",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/libraries/{{library_id}}/categories?locale={{locale}}&search=&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "categories"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Orders",
+                    "item": [
+                        {
+                            "name": "List Orders",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/orders?locale={{locale}}&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "orders"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Create Order",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/orders?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "orders"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"branch_id\": 1,\n    \"notes\": \"أحتاج الكتاب هذا الأسبوع\",\n    \"items\": [\n        {\n            \"book_id\": 1,\n            \"quantity\": 1,\n            \"borrow_days\": 7\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Show Order",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/orders/{{order_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "orders",
+                                        "{{order_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Cancel Order",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/orders/{{order_id}}/cancel?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "orders",
+                                        "{{order_id}}",
+                                        "cancel"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Order Barcodes",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/orders/{{order_id}}/barcodes?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "orders",
+                                        "{{order_id}}",
+                                        "barcodes"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Notifications",
+                    "item": [
+                        {
+                            "name": "List Notifications",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/notifications?locale={{locale}}&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "notifications"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Mark Notification Read",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/notifications/{{notification_id}}/read?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "notifications",
+                                        "{{notification_id}}",
+                                        "read"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Favorites",
+                    "item": [
+                        {
+                            "name": "List Favorites",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/favorites?locale={{locale}}&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "favorites"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Add Favorite",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/favorites/{{book_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "favorites",
+                                        "{{book_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Remove Favorite",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/app/favorites/{{book_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "app",
+                                        "favorites",
+                                        "{{book_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Dashboard API (المدير العام، مدير المكتبة، مدير الفرع)",
+            "item": [
+                {
+                    "name": "Auth",
+                    "item": [
+                        {
+                            "name": "Login",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/login?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "login"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "استخدم حساب مدير عام أو مدير مكتبة أو مدير فرع. المستعير مرفوض.",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"phone\": \"0991234567\",\n    \"password\": \"password123\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "auth": {
+                                    "type": "noauth"
+                                }
+                            },
+                            "event": [
+                                {
+                                    "listen": "test",
+                                    "script": {
+                                        "type": "text/javascript",
+                                        "exec": [
+                                            "const json = pm.response.json();",
+                                            "if (json.token) {",
+                                            "    pm.collectionVariables.set(\"token\", json.token);",
+                                            "}"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Logout",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/logout?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "logout"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Super Admin",
+                    "item": [
+                        {
+                            "name": "List Libraries",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/admin/libraries?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "admin",
+                                        "libraries"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Create Library",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/admin/libraries?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "admin",
+                                        "libraries"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"phone\": \"0111234567\",\n    \"email\": \"library@example.com\",\n    \"translations\": [\n        {\n            \"locale\": \"ar\",\n            \"name\": \"مكتبة النور\",\n            \"description\": \"مكتبة عامة\"\n        },\n        {\n            \"locale\": \"en\",\n            \"name\": \"Al Noor Library\",\n            \"description\": \"Public library\"\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Activate Library",
+                            "request": {
+                                "method": "PATCH",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/admin/libraries/{{library_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "admin",
+                                        "libraries",
+                                        "{{library_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"is_active\": true\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Assign Library Manager",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/admin/libraries/{{library_id}}/manager?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "admin",
+                                        "libraries",
+                                        "{{library_id}}",
+                                        "manager"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"first_name\": \"ليان\",\n    \"last_name\": \"خالد\",\n    \"phone\": \"0911000001\",\n    \"password\": \"password123\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Library Manager",
+                    "item": [
+                        {
+                            "name": "List Branches",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/branches?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "branches"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Create Branch",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/branches?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "branches"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"phone\": \"0110000000\",\n    \"latitude\": 33.5138,\n    \"longitude\": 36.2765,\n    \"translations\": [\n        {\n            \"locale\": \"ar\",\n            \"name\": \"الفرع الرئيسي\",\n            \"address\": \"دمشق\"\n        },\n        {\n            \"locale\": \"en\",\n            \"name\": \"Main Branch\",\n            \"address\": \"Damascus\"\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Activate Branch",
+                            "request": {
+                                "method": "PATCH",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/branches/{{branch_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "branches",
+                                        "{{branch_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"is_active\": true\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Assign Branch Manager",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/branch-managers?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "branch-managers"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"first_name\": \"مازن\",\n    \"last_name\": \"علي\",\n    \"phone\": \"0922000001\",\n    \"password\": \"password123\",\n    \"branch_id\": 1\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Branch Manager — Catalog",
+                    "item": [
+                        {
+                            "name": "List Authors",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/authors?locale={{locale}}&search=&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "authors"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Create Author",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/authors?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "authors"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"photo\": null,\n    \"translations\": [\n        {\n            \"locale\": \"ar\",\n            \"name\": \"نجيب محفوظ\",\n            \"bio\": \"روائي\"\n        },\n        {\n            \"locale\": \"en\",\n            \"name\": \"Naguib Mahfouz\",\n            \"bio\": \"Novelist\"\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Create Category",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/categories?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "categories"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"translations\": [\n        {\n            \"locale\": \"ar\",\n            \"name\": \"روايات\"\n        },\n        {\n            \"locale\": \"en\",\n            \"name\": \"Novels\"\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "List Books",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/books?locale={{locale}}&search=&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "books"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "search",
+                                            "value": ""
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Create Book",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/books?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "books"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"isbn\": \"9780000000001\",\n    \"price\": 15000,\n    \"cover_image\": null,\n    \"copies_count\": 3,\n    \"acquired_at\": \"2026-12-24\",\n    \"translations\": [\n        {\n            \"locale\": \"ar\",\n            \"title\": \"مقدمة في البرمجة\",\n            \"description\": \"كتاب تعليمي\"\n        },\n        {\n            \"locale\": \"en\",\n            \"title\": \"Introduction to Programming\",\n            \"description\": \"Educational book\"\n        }\n    ],\n    \"author_ids\": [\n        1\n    ],\n    \"category_ids\": [\n        1\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Show Book",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/books/{{book_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "books",
+                                        "{{book_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Update Book",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/books/{{book_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "books",
+                                        "{{book_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"isbn\": \"9780000000001\",\n    \"price\": 16000,\n    \"cover_image\": null,\n    \"is_active\": true,\n    \"translations\": [\n        {\n            \"locale\": \"ar\",\n            \"title\": \"مقدمة في البرمجة\",\n            \"description\": \"طبعة محدثة\"\n        },\n        {\n            \"locale\": \"en\",\n            \"title\": \"Introduction to Programming\",\n            \"description\": \"Updated edition\"\n        }\n    ],\n    \"author_ids\": [\n        1\n    ],\n    \"category_ids\": [\n        1\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Delete Book",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/books/{{book_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "books",
+                                        "{{book_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Add Copies",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/books/{{book_id}}/copies?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "books",
+                                        "{{book_id}}",
+                                        "copies"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"copies_count\": 2,\n    \"acquired_at\": \"2026-12-24\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Branch Manager — Orders and Finance",
+                    "item": [
+                        {
+                            "name": "Show Borrowing Settings",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/borrowing-settings?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "borrowing-settings"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Update Borrowing Settings",
+                            "request": {
+                                "method": "PUT",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/borrowing-settings?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "borrowing-settings"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"borrowing_fee_per_book\": 1000,\n    \"late_fee_per_day\": 500\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "List Orders",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/orders?locale={{locale}}&status=pending&per_page=15",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "orders"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        },
+                                        {
+                                            "key": "status",
+                                            "value": "pending"
+                                        },
+                                        {
+                                            "key": "per_page",
+                                            "value": "15"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Show Order",
+                            "request": {
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/orders/{{order_id}}?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "orders",
+                                        "{{order_id}}"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Prepare Order",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/orders/{{order_id}}/prepare?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "orders",
+                                        "{{order_id}}",
+                                        "prepare"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"items\": [\n        {\n            \"order_item_id\": 1,\n            \"copy_ids\": [\n                1\n            ]\n        }\n    ]\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Approve Order",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/orders/{{order_id}}/approve?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "orders",
+                                        "{{order_id}}",
+                                        "approve"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        },
+                        {
+                            "name": "Reject Order",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/orders/{{order_id}}/reject?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "orders",
+                                        "{{order_id}}",
+                                        "reject"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"reason\": \"النسخ المطلوبة غير جاهزة حالياً\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Scan Pickup",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/scans/pickup?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "scans",
+                                        "pickup"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"token\": \"{{pickup_token}}\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Scan Return",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/scans/return?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "scans",
+                                        "return"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": "",
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"token\": \"{{return_token}}\",\n    \"condition\": \"good\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "name": "Confirm Late Fee Payment",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/dashboard/copies/{{order_item_copy_id}}/late-fee/pay?locale={{locale}}",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "dashboard",
+                                        "copies",
+                                        "{{order_item_copy_id}}",
+                                        "late-fee",
+                                        "pay"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "locale",
+                                            "value": "{{locale}}"
+                                        }
+                                    ]
+                                },
+                                "description": ""
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

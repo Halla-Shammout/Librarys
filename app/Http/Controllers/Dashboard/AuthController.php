@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Http\Controllers\Dashboard;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Dashboard\LoginRequest;
+use App\Http\Resources\UserResource;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+
+class AuthController extends Controller
+{
+    public function login(LoginRequest $request): JsonResponse
+    {
+        $user = User::where('phone', $request->validated('phone'))->first();
+
+        if (! $user || ! Hash::check($request->validated('password'), $user->password)) {
+            throw ValidationException::withMessages([
+                'phone' => [__('messages.invalid_credentials')],
+            ]);
+        }
+
+        if (! $user->is_active || ! $user->phone_verified_at) {
+            return response()->json([
+                'message' => __('messages.account_inactive'),
+            ], 403);
+        }
+
+        if ($user->hasRole('borrower') || ! $user->isDashboardUser()) {
+            return response()->json([
+                'message' => __('messages.dashboard_login_forbidden'),
+            ], 403);
+        }
+
+        return response()->json([
+            'message' => __('messages.login_success'),
+            'user' => new UserResource($user),
+            'token' => $user->createToken('dashboard', ['*'])->plainTextToken,
+        ]);
+    }
+
+    public function logout(Request $request): JsonResponse
+    {
+        $request->user()->currentAccessToken()?->delete();
+
+        return response()->json([
+            'message' => __('messages.logout_success'),
+        ]);
+    }
+}
