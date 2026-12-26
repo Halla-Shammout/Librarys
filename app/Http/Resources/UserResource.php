@@ -15,6 +15,7 @@ class UserResource extends JsonResource
             'last_name' => $this->last_name,
             'phone' => $this->phone,
             'locale' => $this->locale,
+            'role' => $this->getRoleNames()->first(),
         ];
     }
 }

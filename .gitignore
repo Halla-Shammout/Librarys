@@ -62,3 +62,15 @@ CLAUDE.md
 CODE_GUIDE.md
 CODE_GUIDE.pdf
 Project_Changes_Report*.pdf
+
+.claude/
+.cursor/
+.grok/
+.mcp.json
+boost.json
+AGENTS.md
+CLAUDE.md
+CODE_GUIDE.md
+CODE_GUIDE.pdf
+Project_Changes_Report*.pdf
+
