@@ -35,6 +35,8 @@ class AppStrings {
   String get hidePassword => _t('إخفاء كلمة المرور', 'Hide password');
   String get logout => _t('تسجيل الخروج', 'Sign out');
   String get requiredField => _t('هذا الحقل مطلوب', 'This field is required');
+  String get passwordMismatch =>
+      _t('كلمتا المرور غير متطابقتين', 'Passwords do not match');
   String get apiBaseUrlNote => _t('الخادم: ', 'Server: ');
 
   String get superAdmin => _t('المدير العام', 'Super Admin');
