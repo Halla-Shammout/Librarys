@@ -21,7 +21,7 @@ class LibraryBranchController extends Controller
 
         $branches = Branch::query()
             ->where('library_id', $library->id)
-            ->with(['translations', 'library.translations'])
+            ->with(['translations', 'library.translations', 'manager.roles'])
             ->orderByDesc('id')
             ->get();
 

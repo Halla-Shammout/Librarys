@@ -16,7 +16,7 @@ class AdminLibraryController extends Controller
     public function index()
     {
         $libraries = Library::query()
-            ->with('translations')
+            ->with(['translations', 'managers.roles'])
             ->orderByDesc('id')
             ->paginate(15);
 
