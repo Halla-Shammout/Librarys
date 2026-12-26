@@ -16,10 +16,10 @@ class LibraryModel {
     final bool isActive = activeRaw is bool
         ? activeRaw
         : activeRaw is num
-            ? activeRaw != 0
-            : activeRaw?.toString().toLowerCase() == 'active' ||
-                activeRaw?.toString() == '1' ||
-                activeRaw?.toString().toLowerCase() == 'true';
+        ? activeRaw != 0
+        : activeRaw?.toString().toLowerCase() == 'active' ||
+              activeRaw?.toString() == '1' ||
+              activeRaw?.toString().toLowerCase() == 'true';
 
     return LibraryModel(
       id: rawId is int ? rawId : int.tryParse(rawId?.toString() ?? '') ?? 0,

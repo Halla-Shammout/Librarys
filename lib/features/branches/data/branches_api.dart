@@ -21,12 +21,15 @@ class BranchesApi {
     required double? longitude,
     required List<Map<String, String>> translations,
   }) async {
-    await _client.post('/api/dashboard/branches', data: {
-      if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
-      'latitude': ?latitude,
-      'longitude': ?longitude,
-      'translations': translations,
-    });
+    await _client.post(
+      '/api/dashboard/branches',
+      data: {
+        if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
+        'latitude': ?latitude,
+        'longitude': ?longitude,
+        'translations': translations,
+      },
+    );
   }
 
   Future<void> setActive(int branchId, bool isActive) async {
@@ -43,13 +46,16 @@ class BranchesApi {
     required String phone,
     required String password,
   }) async {
-    await _client.post('/api/dashboard/branch-managers', data: {
-      'first_name': firstName.trim(),
-      'last_name': lastName.trim(),
-      'phone': phone.trim(),
-      'password': password,
-      'branch_id': branchId,
-    });
+    await _client.post(
+      '/api/dashboard/branch-managers',
+      data: {
+        'first_name': firstName.trim(),
+        'last_name': lastName.trim(),
+        'phone': phone.trim(),
+        'password': password,
+        'branch_id': branchId,
+      },
+    );
   }
 }
 

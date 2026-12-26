@@ -23,7 +23,9 @@ class DashboardShell extends ConsumerWidget {
     final isSuperAdmin = auth.role == AdminRole.superAdmin;
     final title = isSuperAdmin ? s.libraries : s.branches;
     final roleLabel = isSuperAdmin ? s.superAdmin : s.libraryManager;
-    final icon = isSuperAdmin ? Icons.local_library_outlined : Icons.account_tree_outlined;
+    final icon = isSuperAdmin
+        ? Icons.local_library_outlined
+        : Icons.account_tree_outlined;
     final width = MediaQuery.sizeOf(context).width;
     final showRail = width >= 900;
 
@@ -87,15 +89,19 @@ class DashboardShell extends ConsumerWidget {
           ),
           IconButton(
             tooltip: s.language,
-            onPressed: () => ref.read(localeControllerProvider.notifier).toggle(),
+            onPressed: () =>
+                ref.read(localeControllerProvider.notifier).toggle(),
             icon: const Icon(Icons.translate),
           ),
           IconButton(
             tooltip: s.theme,
-            onPressed: () => ref.read(themeModeControllerProvider.notifier).toggle(),
-            icon: Icon(themeMode == ThemeMode.dark
-                ? Icons.light_mode_outlined
-                : Icons.dark_mode_outlined),
+            onPressed: () =>
+                ref.read(themeModeControllerProvider.notifier).toggle(),
+            icon: Icon(
+              themeMode == ThemeMode.dark
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
+            ),
           ),
           IconButton(
             tooltip: s.logout,
@@ -113,7 +119,10 @@ class DashboardShell extends ConsumerWidget {
                   children: [
                     ListTile(
                       leading: const Icon(Icons.local_library),
-                      title: Text(s.appName, style: Theme.of(context).textTheme.titleMedium),
+                      title: Text(
+                        s.appName,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
                       subtitle: Text(roleLabel),
                     ),
                     const Divider(),
@@ -144,10 +153,7 @@ class DashboardShell extends ConsumerWidget {
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1280),
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: child,
-                ),
+                child: Padding(padding: const EdgeInsets.all(24), child: child),
               ),
             ),
           ),

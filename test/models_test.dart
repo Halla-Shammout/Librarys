@@ -7,21 +7,42 @@ void main() {
   group('TranslatedField', () {
     final list = [
       {'locale': 'ar', 'name': 'مكتبة النور', 'description': 'مكتبة عامة'},
-      {'locale': 'en', 'name': 'Al Noor Library', 'description': 'Public library'},
+      {
+        'locale': 'en',
+        'name': 'Al Noor Library',
+        'description': 'Public library',
+      },
     ];
 
     test('reads translations list with locale and fallback', () {
-      expect(TranslatedField.text(list, field: 'name', locale: 'ar'), 'مكتبة النور');
-      expect(TranslatedField.text(list, field: 'name', locale: 'en'), 'Al Noor Library');
       expect(
-        TranslatedField.text(list, field: 'name', locale: 'fr', fallbackLocale: 'en'),
+        TranslatedField.text(list, field: 'name', locale: 'ar'),
+        'مكتبة النور',
+      );
+      expect(
+        TranslatedField.text(list, field: 'name', locale: 'en'),
+        'Al Noor Library',
+      );
+      expect(
+        TranslatedField.text(
+          list,
+          field: 'name',
+          locale: 'fr',
+          fallbackLocale: 'en',
+        ),
         'Al Noor Library',
       );
     });
 
     test('also supports locale-keyed translation maps', () {
-      final map = {'ar': {'name': 'الفرع الرئيسي'}, 'en': {'name': 'Main Branch'}};
-      expect(TranslatedField.text(map, field: 'name', locale: 'en'), 'Main Branch');
+      final map = {
+        'ar': {'name': 'الفرع الرئيسي'},
+        'en': {'name': 'Main Branch'},
+      };
+      expect(
+        TranslatedField.text(map, field: 'name', locale: 'en'),
+        'Main Branch',
+      );
     });
   });
 

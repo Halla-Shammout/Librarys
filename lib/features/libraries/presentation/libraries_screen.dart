@@ -29,7 +29,8 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
   }
 
   String _localizedMessage(ApiException error, AppStrings s) {
-    if (error.statusCode == 401 || error.statusCode == 403) return error.message;
+    if (error.statusCode == 401 || error.statusCode == 403)
+      return error.message;
     return error.firstValidationError ?? error.message;
   }
 
@@ -40,14 +41,17 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
 
     setState(() => _creating = true);
     try {
-      await ref.read(librariesControllerProvider.notifier).createLibrary(
+      await ref
+          .read(librariesControllerProvider.notifier)
+          .createLibrary(
             phone: data.phone,
             email: data.email,
             translations: data.translations,
           );
       if (mounted) showAppSnackBar(context, s.libraryCreated);
     } on ApiException catch (e) {
-      if (mounted) showAppSnackBar(context, _localizedMessage(e, s), isError: true);
+      if (mounted)
+        showAppSnackBar(context, _localizedMessage(e, s), isError: true);
     } catch (_) {
       if (mounted) showAppSnackBar(context, s.errorTitle, isError: true);
     } finally {
@@ -60,20 +64,21 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
     final confirmed = await showConfirmDialog(
       context: context,
       title: library.isActive ? s.deactivate : s.activate,
-      message: '${library.displayName(ref.read(localeControllerProvider).languageCode)} — '
+      message:
+          '${library.displayName(ref.read(localeControllerProvider).languageCode)} — '
           '${library.isActive ? s.confirmDeactivate : s.confirmActivate}',
     );
     if (!confirmed || !mounted) return;
 
     setState(() => _busyId = library.id);
     try {
-      await ref.read(librariesControllerProvider.notifier).setActive(
-            library.id,
-            !library.isActive,
-          );
+      await ref
+          .read(librariesControllerProvider.notifier)
+          .setActive(library.id, !library.isActive);
       if (mounted) showAppSnackBar(context, s.libraryStatusUpdated);
     } on ApiException catch (e) {
-      if (mounted) showAppSnackBar(context, _localizedMessage(e, s), isError: true);
+      if (mounted)
+        showAppSnackBar(context, _localizedMessage(e, s), isError: true);
     } catch (_) {
       if (mounted) showAppSnackBar(context, s.errorTitle, isError: true);
     } finally {
@@ -91,7 +96,9 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
 
     setState(() => _busyId = library.id);
     try {
-      await ref.read(librariesControllerProvider.notifier).assignManager(
+      await ref
+          .read(librariesControllerProvider.notifier)
+          .assignManager(
             library.id,
             firstName: data.firstName,
             lastName: data.lastName,
@@ -100,7 +107,8 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
           );
       if (mounted) showAppSnackBar(context, s.libraryManagerAssigned);
     } on ApiException catch (e) {
-      if (mounted) showAppSnackBar(context, _localizedMessage(e, s), isError: true);
+      if (mounted)
+        showAppSnackBar(context, _localizedMessage(e, s), isError: true);
     } catch (_) {
       if (mounted) showAppSnackBar(context, s.errorTitle, isError: true);
     } finally {
@@ -130,7 +138,12 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
               children: [
                 Text(s.libraries, style: text.headlineSmall),
                 const SizedBox(height: 4),
-                Text(s.superAdmin, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                Text(
+                  s.superAdmin,
+                  style: text.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
             Row(
@@ -138,7 +151,8 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
               children: [
                 IconButton(
                   tooltip: s.refresh,
-                  onPressed: () => ref.read(librariesControllerProvider.notifier).reload(),
+                  onPressed: () =>
+                      ref.read(librariesControllerProvider.notifier).reload(),
                   icon: const Icon(Icons.refresh),
                 ),
                 const SizedBox(width: 8),
@@ -155,7 +169,8 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
         const SizedBox(height: 20),
         TextField(
           controller: _search,
-          onChanged: (value) => setState(() => _query = value.trim().toLowerCase()),
+          onChanged: (value) =>
+              setState(() => _query = value.trim().toLowerCase()),
           decoration: InputDecoration(
             hintText: s.search,
             prefixIcon: const Icon(Icons.search),
@@ -167,13 +182,19 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
           child: switch (asyncLibraries) {
             AsyncLoading() => const Center(child: CircularProgressIndicator()),
             AsyncError(:final error, :final stackTrace) => AppErrorView(
-                message: error is ApiException ? error.message : error.toString(),
-                onRetry: () {
-                  debugPrintStack(stackTrace: stackTrace);
-                  ref.read(librariesControllerProvider.notifier).reload();
-                },
-              ),
-            AsyncData(:final value) => _buildList(value, s, locale, text, scheme),
+              message: error is ApiException ? error.message : error.toString(),
+              onRetry: () {
+                debugPrintStack(stackTrace: stackTrace);
+                ref.read(librariesControllerProvider.notifier).reload();
+              },
+            ),
+            AsyncData(:final value) => _buildList(
+              value,
+              s,
+              locale,
+              text,
+              scheme,
+            ),
           },
         ),
       ],
@@ -227,8 +248,10 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
               children: [
                 CircleAvatar(
                   backgroundColor: scheme.primaryContainer,
-                  child: Icon(Icons.local_library_outlined,
-                      color: scheme.onPrimaryContainer),
+                  child: Icon(
+                    Icons.local_library_outlined,
+                    color: scheme.onPrimaryContainer,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -238,8 +261,11 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(lib.displayName(locale),
-                                style: text.titleMedium, overflow: TextOverflow.ellipsis),
+                            child: Text(
+                              lib.displayName(locale),
+                              style: text.titleMedium,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                           const SizedBox(width: 10),
                           StatusChip(isActive: lib.isActive),
@@ -251,11 +277,17 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
                         runSpacing: 4,
                         children: [
                           if (lib.phone.isNotEmpty)
-                            InfoLine(icon: Icons.phone_outlined, text: lib.phone),
+                            InfoLine(
+                              icon: Icons.phone_outlined,
+                              text: lib.phone,
+                            ),
                           if (lib.email.isNotEmpty)
                             InfoLine(icon: Icons.mail_outline, text: lib.email),
                           if (description.isNotEmpty)
-                            InfoLine(icon: Icons.notes_outlined, text: description),
+                            InfoLine(
+                              icon: Icons.notes_outlined,
+                              text: description,
+                            ),
                         ],
                       ),
                     ],
@@ -274,7 +306,11 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
                               height: 14,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : Icon(lib.isActive ? Icons.block : Icons.check_circle_outline),
+                          : Icon(
+                              lib.isActive
+                                  ? Icons.block
+                                  : Icons.check_circle_outline,
+                            ),
                       label: Text(lib.isActive ? s.deactivate : s.activate),
                     ),
                     FilledButton.tonalIcon(

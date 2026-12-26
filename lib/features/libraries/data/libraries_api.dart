@@ -24,9 +24,14 @@ class LibrariesApi {
       if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
       if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
     };
-    final response = await _client.post('/api/dashboard/admin/libraries', data: body);
+    final response = await _client.post(
+      '/api/dashboard/admin/libraries',
+      data: body,
+    );
     final map = asMap(response.data);
-    return map.isEmpty ? LibraryModel.fromJson(body) : LibraryModel.fromJson(map);
+    return map.isEmpty
+        ? LibraryModel.fromJson(body)
+        : LibraryModel.fromJson(map);
   }
 
   Future<void> setActive(int libraryId, bool isActive) async {

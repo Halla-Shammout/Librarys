@@ -39,7 +39,9 @@ class ApiClient {
     );
 
     if (kDebugMode) {
-      dio.interceptors.add(LogInterceptor(requestBody: true, responseBody: true));
+      dio.interceptors.add(
+        LogInterceptor(requestBody: true, responseBody: true),
+      );
     }
   }
 
@@ -142,8 +144,8 @@ List<Map<String, dynamic>> asMapList(Object? body) {
   final list = payload is List
       ? payload
       : (mapOf(payload)['data'] is List
-          ? mapOf(payload)['data'] as List
-          : const []);
+            ? mapOf(payload)['data'] as List
+            : const []);
   return list.map(mapOf).where((e) => e.isNotEmpty).toList();
 }
 

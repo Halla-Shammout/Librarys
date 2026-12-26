@@ -27,8 +27,12 @@ GoRouter createAppRouter(WidgetRef ref) {
         return location == '/unauthorized' ? null : '/unauthorized';
       }
 
-      final home = auth.role == AdminRole.superAdmin ? '/libraries' : '/branches';
-      if (location == '/' || location == '/login' || location == '/unauthorized') {
+      final home = auth.role == AdminRole.superAdmin
+          ? '/libraries'
+          : '/branches';
+      if (location == '/' ||
+          location == '/login' ||
+          location == '/unauthorized') {
         return home;
       }
       // Prevent cross-role navigation via URL.
@@ -37,11 +41,17 @@ GoRouter createAppRouter(WidgetRef ref) {
     },
     routes: [
       GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
-      GoRoute(path: '/unauthorized', builder: (_, _) => const UnauthorizedScreen()),
+      GoRoute(
+        path: '/unauthorized',
+        builder: (_, _) => const UnauthorizedScreen(),
+      ),
       ShellRoute(
         builder: (context, state, child) => DashboardShell(child: child),
         routes: [
-          GoRoute(path: '/libraries', builder: (_, _) => const LibrariesScreen()),
+          GoRoute(
+            path: '/libraries',
+            builder: (_, _) => const LibrariesScreen(),
+          ),
           GoRoute(path: '/branches', builder: (_, _) => const BranchesScreen()),
         ],
       ),
@@ -65,14 +75,18 @@ class UnauthorizedScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.lock_outline, size: 56),
               const SizedBox(height: 16),
-              Text(s.unauthorizedTitle, style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                s.unauthorizedTitle,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               const SizedBox(height: 8),
               Text(s.unauthorizedDesc, textAlign: TextAlign.center),
               const SizedBox(height: 24),
               AppButton(
                 label: s.logout,
                 icon: Icons.logout_outlined,
-                onPressed: () => ref.read(authControllerProvider.notifier).logout(),
+                onPressed: () =>
+                    ref.read(authControllerProvider.notifier).logout(),
               ),
             ],
           ),

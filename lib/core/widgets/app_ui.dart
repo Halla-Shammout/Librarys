@@ -87,7 +87,10 @@ class AppButton extends StatelessWidget {
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[Icon(icon, size: 18), const SizedBox(width: 8)],
+              if (icon != null) ...[
+                Icon(icon, size: 18),
+                const SizedBox(width: 8),
+              ],
               Text(label),
             ],
           );
@@ -95,7 +98,9 @@ class AppButton extends StatelessWidget {
     if (filled) {
       return FilledButton(
         onPressed: loading ? null : onPressed,
-        style: danger ? FilledButton.styleFrom(backgroundColor: scheme.error) : null,
+        style: danger
+            ? FilledButton.styleFrom(backgroundColor: scheme.error)
+            : null,
         child: child,
       );
     }
@@ -122,11 +127,19 @@ class StatusChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(isActive ? Icons.check_circle_outline : Icons.block, size: 14, color: color),
+          Icon(
+            isActive ? Icons.check_circle_outline : Icons.block,
+            size: 14,
+            color: color,
+          ),
           const SizedBox(width: 6),
           Text(
             isActive ? s.active : s.inactive,
-            style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: color,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
@@ -135,7 +148,12 @@ class StatusChip extends StatelessWidget {
 }
 
 class InfoLine extends StatelessWidget {
-  const InfoLine({super.key, required this.icon, required this.text, this.maxWidth = 320});
+  const InfoLine({
+    super.key,
+    required this.icon,
+    required this.text,
+    this.maxWidth = 320,
+  });
 
   final IconData icon;
   final String text;
@@ -153,7 +171,8 @@ class InfoLine extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: maxWidth),
           child: Text(
             text,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: scheme.onSurfaceVariant),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -189,18 +208,27 @@ class StatePlaceholder extends StatelessWidget {
           children: [
             Icon(icon, size: 48, color: scheme.outline),
             const SizedBox(height: 16),
-            Text(title, style: Theme.of(context).textTheme.titleMedium, textAlign: TextAlign.center),
+            Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
             if (subtitle != null) ...[
               const SizedBox(height: 8),
               Text(
                 subtitle!,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: scheme.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
             ],
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: 20),
-              AppButton(label: actionLabel!, onPressed: onAction!, filled: false),
+              AppButton(
+                label: actionLabel!,
+                onPressed: onAction!,
+                filled: false,
+              ),
             ],
           ],
         ),
@@ -245,16 +273,17 @@ class AppDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text(title),
-      content: SizedBox(
-        width: 520,
-        child: SingleChildScrollView(child: child),
-      ),
+      content: SizedBox(width: 520, child: SingleChildScrollView(child: child)),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
     );
   }
 }
 
-void showAppSnackBar(BuildContext context, String message, {bool isError = false}) {
+void showAppSnackBar(
+  BuildContext context,
+  String message, {
+  bool isError = false,
+}) {
   final scheme = Theme.of(context).colorScheme;
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
@@ -281,8 +310,14 @@ Future<bool> showConfirmDialog({
       content: Text(message),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(s.cancel)),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(s.confirm)),
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: Text(s.cancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: Text(s.confirm),
+        ),
       ],
     ),
   );

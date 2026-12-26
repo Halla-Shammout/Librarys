@@ -29,7 +29,8 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
   }
 
   String _localizedMessage(ApiException error) {
-    if (error.statusCode == 401 || error.statusCode == 403) return error.message;
+    if (error.statusCode == 401 || error.statusCode == 403)
+      return error.message;
     return error.firstValidationError ?? error.message;
   }
 
@@ -40,7 +41,9 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
 
     setState(() => _creating = true);
     try {
-      await ref.read(branchesControllerProvider.notifier).createBranch(
+      await ref
+          .read(branchesControllerProvider.notifier)
+          .createBranch(
             phone: data.phone,
             latitude: data.latitude,
             longitude: data.longitude,
@@ -48,7 +51,8 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
           );
       if (mounted) showAppSnackBar(context, s.branchCreated);
     } on ApiException catch (e) {
-      if (mounted) showAppSnackBar(context, _localizedMessage(e), isError: true);
+      if (mounted)
+        showAppSnackBar(context, _localizedMessage(e), isError: true);
     } catch (_) {
       if (mounted) showAppSnackBar(context, s.errorTitle, isError: true);
     } finally {
@@ -61,20 +65,21 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
     final confirmed = await showConfirmDialog(
       context: context,
       title: branch.isActive ? s.deactivate : s.activate,
-      message: '${branch.displayName(ref.read(localeControllerProvider).languageCode)} — '
+      message:
+          '${branch.displayName(ref.read(localeControllerProvider).languageCode)} — '
           '${branch.isActive ? s.confirmDeactivate : s.confirmActivate}',
     );
     if (!confirmed || !mounted) return;
 
     setState(() => _busyId = branch.id);
     try {
-      await ref.read(branchesControllerProvider.notifier).setActive(
-            branch.id,
-            !branch.isActive,
-          );
+      await ref
+          .read(branchesControllerProvider.notifier)
+          .setActive(branch.id, !branch.isActive);
       if (mounted) showAppSnackBar(context, s.branchStatusUpdated);
     } on ApiException catch (e) {
-      if (mounted) showAppSnackBar(context, _localizedMessage(e), isError: true);
+      if (mounted)
+        showAppSnackBar(context, _localizedMessage(e), isError: true);
     } catch (_) {
       if (mounted) showAppSnackBar(context, s.errorTitle, isError: true);
     } finally {
@@ -92,7 +97,9 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
 
     setState(() => _busyId = branch.id);
     try {
-      await ref.read(branchesControllerProvider.notifier).assignManager(
+      await ref
+          .read(branchesControllerProvider.notifier)
+          .assignManager(
             branch.id,
             firstName: data.firstName,
             lastName: data.lastName,
@@ -101,7 +108,8 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
           );
       if (mounted) showAppSnackBar(context, s.branchManagerAssigned);
     } on ApiException catch (e) {
-      if (mounted) showAppSnackBar(context, _localizedMessage(e), isError: true);
+      if (mounted)
+        showAppSnackBar(context, _localizedMessage(e), isError: true);
     } catch (_) {
       if (mounted) showAppSnackBar(context, s.errorTitle, isError: true);
     } finally {
@@ -131,8 +139,12 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
               children: [
                 Text(s.branches, style: text.headlineSmall),
                 const SizedBox(height: 4),
-                Text(s.libraryManager,
-                    style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                Text(
+                  s.libraryManager,
+                  style: text.bodySmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
+                ),
               ],
             ),
             Row(
@@ -140,7 +152,8 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
               children: [
                 IconButton(
                   tooltip: s.refresh,
-                  onPressed: () => ref.read(branchesControllerProvider.notifier).reload(),
+                  onPressed: () =>
+                      ref.read(branchesControllerProvider.notifier).reload(),
                   icon: const Icon(Icons.refresh),
                 ),
                 const SizedBox(width: 8),
@@ -157,7 +170,8 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
         const SizedBox(height: 20),
         TextField(
           controller: _search,
-          onChanged: (value) => setState(() => _query = value.trim().toLowerCase()),
+          onChanged: (value) =>
+              setState(() => _query = value.trim().toLowerCase()),
           decoration: InputDecoration(
             hintText: s.search,
             prefixIcon: const Icon(Icons.search),
@@ -169,13 +183,19 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
           child: switch (asyncBranches) {
             AsyncLoading() => const Center(child: CircularProgressIndicator()),
             AsyncError(:final error, :final stackTrace) => AppErrorView(
-                message: error is ApiException ? error.message : error.toString(),
-                onRetry: () {
-                  debugPrintStack(stackTrace: stackTrace);
-                  ref.read(branchesControllerProvider.notifier).reload();
-                },
-              ),
-            AsyncData(:final value) => _buildList(value, s, locale, text, scheme),
+              message: error is ApiException ? error.message : error.toString(),
+              onRetry: () {
+                debugPrintStack(stackTrace: stackTrace);
+                ref.read(branchesControllerProvider.notifier).reload();
+              },
+            ),
+            AsyncData(:final value) => _buildList(
+              value,
+              s,
+              locale,
+              text,
+              scheme,
+            ),
           },
         ),
       ],
@@ -229,8 +249,10 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
               children: [
                 CircleAvatar(
                   backgroundColor: scheme.primaryContainer,
-                  child: Icon(Icons.account_tree_outlined,
-                      color: scheme.onPrimaryContainer),
+                  child: Icon(
+                    Icons.account_tree_outlined,
+                    color: scheme.onPrimaryContainer,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -240,8 +262,11 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
                       Row(
                         children: [
                           Flexible(
-                            child: Text(branch.displayName(locale),
-                                style: text.titleMedium, overflow: TextOverflow.ellipsis),
+                            child: Text(
+                              branch.displayName(locale),
+                              style: text.titleMedium,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
                           const SizedBox(width: 10),
                           StatusChip(isActive: branch.isActive),
@@ -253,11 +278,17 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
                         runSpacing: 4,
                         children: [
                           if (branch.phone.isNotEmpty)
-                            InfoLine(icon: Icons.phone_outlined, text: branch.phone),
+                            InfoLine(
+                              icon: Icons.phone_outlined,
+                              text: branch.phone,
+                            ),
                           if (address.isNotEmpty)
                             InfoLine(icon: Icons.place_outlined, text: address),
                           if (branch.coordinatesLabel.isNotEmpty)
-                            InfoLine(icon: Icons.gps_fixed_outlined, text: branch.coordinatesLabel),
+                            InfoLine(
+                              icon: Icons.gps_fixed_outlined,
+                              text: branch.coordinatesLabel,
+                            ),
                         ],
                       ),
                     ],
@@ -276,7 +307,11 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
                               height: 14,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : Icon(branch.isActive ? Icons.block : Icons.check_circle_outline),
+                          : Icon(
+                              branch.isActive
+                                  ? Icons.block
+                                  : Icons.check_circle_outline,
+                            ),
                       label: Text(branch.isActive ? s.deactivate : s.activate),
                     ),
                     FilledButton.tonalIcon(

@@ -15,8 +15,7 @@ class LibrariesRepository {
     required String? phone,
     required String? email,
     required List<Map<String, String>> translations,
-  }) =>
-      _api.create(phone: phone, email: email, translations: translations);
+  }) => _api.create(phone: phone, email: email, translations: translations);
 
   Future<void> setActive(int id, bool isActive) => _api.setActive(id, isActive);
 
@@ -26,14 +25,13 @@ class LibrariesRepository {
     required String lastName,
     required String phone,
     required String password,
-  }) =>
-      _api.assignManager(
-        id,
-        firstName: firstName,
-        lastName: lastName,
-        phone: phone,
-        password: password,
-      );
+  }) => _api.assignManager(
+    id,
+    firstName: firstName,
+    lastName: lastName,
+    phone: phone,
+    password: password,
+  );
 }
 
 final librariesRepositoryProvider = Provider<LibrariesRepository>((ref) {

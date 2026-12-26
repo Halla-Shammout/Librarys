@@ -25,7 +25,10 @@ class AuthApi {
 
   final ApiClient _client;
 
-  Future<AuthResult> login({required String phone, required String password}) async {
+  Future<AuthResult> login({
+    required String phone,
+    required String password,
+  }) async {
     final response = await _client.post(
       '/api/dashboard/login',
       data: {'phone': phone, 'password': password},
@@ -33,17 +36,23 @@ class AuthApi {
 
     final root = mapOf(response.data);
     final data = mapOf(root['data']);
-    final token = (root['token'] ?? root['access_token'] ??
-            data['token'] ?? data['access_token'])
-        ?.toString();
+    final token =
+        (root['token'] ??
+                root['access_token'] ??
+                data['token'] ??
+                data['access_token'])
+            ?.toString();
 
     if (token == null || token.isEmpty) {
-      throw const ApiException(message: 'Login response did not include a token.');
+      throw const ApiException(
+        message: 'Login response did not include a token.',
+      );
     }
 
     final user = mapOf(root['user']);
     final nestedUser = user.isNotEmpty ? user : mapOf(data['user']);
-    final roleRaw = nestedUser['role'] ??
+    final roleRaw =
+        nestedUser['role'] ??
         nestedUser['roles'] ??
         nestedUser['type'] ??
         root['role'] ??
@@ -52,14 +61,17 @@ class AuthApi {
 
     final first = nestedUser['first_name']?.toString();
     final last = nestedUser['last_name']?.toString();
-    final displayName = [first, last].where((e) => e != null && e.isNotEmpty).join(' ').isEmpty
+    final displayName =
+        [first, last].where((e) => e != null && e.isNotEmpty).join(' ').isEmpty
         ? nestedUser['name']?.toString()
         : [first, last].where((e) => e != null && e.isNotEmpty).join(' ');
 
     return AuthResult(
       token: token,
       role: AdminRole.fromApi(roleRaw),
-      displayName: (displayName == null || displayName.isEmpty) ? null : displayName,
+      displayName: (displayName == null || displayName.isEmpty)
+          ? null
+          : displayName,
       phone: (nestedUser['phone'] ?? root['phone'] ?? phone)?.toString(),
     );
   }

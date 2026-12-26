@@ -22,7 +22,9 @@ class BranchesController extends AsyncNotifier<List<BranchModel>> {
     required double? longitude,
     required List<Map<String, String>> translations,
   }) async {
-    await ref.read(branchesRepositoryProvider).createBranch(
+    await ref
+        .read(branchesRepositoryProvider)
+        .createBranch(
           phone: phone,
           latitude: latitude,
           longitude: longitude,
@@ -43,7 +45,9 @@ class BranchesController extends AsyncNotifier<List<BranchModel>> {
     required String phone,
     required String password,
   }) async {
-    await ref.read(branchesRepositoryProvider).assignManager(
+    await ref
+        .read(branchesRepositoryProvider)
+        .assignManager(
           id,
           firstName: firstName,
           lastName: lastName,
@@ -55,5 +59,5 @@ class BranchesController extends AsyncNotifier<List<BranchModel>> {
 
 final branchesControllerProvider =
     AsyncNotifierProvider<BranchesController, List<BranchModel>>(
-  BranchesController.new,
-);
+      BranchesController.new,
+    );

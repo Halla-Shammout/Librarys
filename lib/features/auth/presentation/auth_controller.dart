@@ -7,10 +7,9 @@ class AuthController extends Notifier<AuthSession> {
   AuthSession build() => ref.watch(authRepositoryProvider).restore();
 
   Future<void> login({required String phone, required String password}) async {
-    state = await ref.read(authRepositoryProvider).login(
-          phone: phone.trim(),
-          password: password,
-        );
+    state = await ref
+        .read(authRepositoryProvider)
+        .login(phone: phone.trim(), password: password);
   }
 
   Future<void> logout() async {
@@ -19,5 +18,6 @@ class AuthController extends Notifier<AuthSession> {
   }
 }
 
-final authControllerProvider =
-    NotifierProvider<AuthController, AuthSession>(AuthController.new);
+final authControllerProvider = NotifierProvider<AuthController, AuthSession>(
+  AuthController.new,
+);

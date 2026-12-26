@@ -21,11 +21,9 @@ class LibrariesController extends AsyncNotifier<List<LibraryModel>> {
     required String? email,
     required List<Map<String, String>> translations,
   }) async {
-    await ref.read(librariesRepositoryProvider).createLibrary(
-          phone: phone,
-          email: email,
-          translations: translations,
-        );
+    await ref
+        .read(librariesRepositoryProvider)
+        .createLibrary(phone: phone, email: email, translations: translations);
     await reload();
   }
 
@@ -41,7 +39,9 @@ class LibrariesController extends AsyncNotifier<List<LibraryModel>> {
     required String phone,
     required String password,
   }) async {
-    await ref.read(librariesRepositoryProvider).assignManager(
+    await ref
+        .read(librariesRepositoryProvider)
+        .assignManager(
           id,
           firstName: firstName,
           lastName: lastName,
@@ -53,5 +53,5 @@ class LibrariesController extends AsyncNotifier<List<LibraryModel>> {
 
 final librariesControllerProvider =
     AsyncNotifierProvider<LibrariesController, List<LibraryModel>>(
-  LibrariesController.new,
-);
+      LibrariesController.new,
+    );

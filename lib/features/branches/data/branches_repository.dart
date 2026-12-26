@@ -15,13 +15,12 @@ class BranchesRepository {
     required double? latitude,
     required double? longitude,
     required List<Map<String, String>> translations,
-  }) =>
-      _api.create(
-        phone: phone,
-        latitude: latitude,
-        longitude: longitude,
-        translations: translations,
-      );
+  }) => _api.create(
+    phone: phone,
+    latitude: latitude,
+    longitude: longitude,
+    translations: translations,
+  );
 
   Future<void> setActive(int id, bool isActive) => _api.setActive(id, isActive);
 
@@ -31,14 +30,13 @@ class BranchesRepository {
     required String lastName,
     required String phone,
     required String password,
-  }) =>
-      _api.assignManager(
-        id,
-        firstName: firstName,
-        lastName: lastName,
-        phone: phone,
-        password: password,
-      );
+  }) => _api.assignManager(
+    id,
+    firstName: firstName,
+    lastName: lastName,
+    phone: phone,
+    password: password,
+  );
 }
 
 final branchesRepositoryProvider = Provider<BranchesRepository>((ref) {

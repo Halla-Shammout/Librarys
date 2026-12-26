@@ -23,7 +23,9 @@ class _StubAdapter implements HttpClientAdapter {
     return ResponseBody(
       Stream.value(Uint8List.fromList(utf8.encode(jsonEncode(body)))),
       statusCode,
-      headers: {'content-type': ['application/json']},
+      headers: {
+        'content-type': ['application/json'],
+      },
     );
   }
 
@@ -41,8 +43,8 @@ void main() {
     );
     client.dio.httpClientAdapter = _StubAdapter(200, {
       'data': [
-        {'id': 1, 'is_active': true, 'translations': []}
-      ]
+        {'id': 1, 'is_active': true, 'translations': []},
+      ],
     }, captured);
 
     final response = await client.get('/api/dashboard/admin/libraries');
@@ -60,14 +62,22 @@ void main() {
     );
     client.dio.httpClientAdapter = _StubAdapter(422, {
       'message': 'The given data was invalid.',
-      'errors': {'phone': ['رقم الهاتف مطلوب']}
+      'errors': {
+        'phone': ['رقم الهاتف مطلوب'],
+      },
     }, captured);
 
     expect(
       () => client.post('/api/dashboard/admin/libraries', data: {}),
-      throwsA(isA<ApiException>()
-          .having((e) => e.statusCode, 'statusCode', 422)
-          .having((e) => e.firstValidationError, 'firstValidationError', 'رقم الهاتف مطلوب')),
+      throwsA(
+        isA<ApiException>()
+            .having((e) => e.statusCode, 'statusCode', 422)
+            .having(
+              (e) => e.firstValidationError,
+              'firstValidationError',
+              'رقم الهاتف مطلوب',
+            ),
+      ),
     );
   });
 }

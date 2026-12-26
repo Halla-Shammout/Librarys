@@ -13,7 +13,10 @@ void main() {
     expect(AdminRole.fromApi('branch_manager'), AdminRole.unsupported);
     expect(AdminRole.fromApi('user'), AdminRole.unsupported);
     expect(AdminRole.fromApi(null), AdminRole.unsupported);
-    expect(AdminRole.fromApi(['branch_manager', 'library_manager']), AdminRole.libraryManager);
+    expect(
+      AdminRole.fromApi(['branch_manager', 'library_manager']),
+      AdminRole.libraryManager,
+    );
   });
 
   test('storage keys match backend role naming', () {

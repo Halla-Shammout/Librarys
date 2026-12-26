@@ -15,7 +15,10 @@ enum AdminRole {
     if (raw is Map) {
       return fromApi(raw['name'] ?? raw['slug'] ?? raw['role']);
     }
-    final value = raw?.toString().toLowerCase().replaceAll(RegExp(r'[\s-]'), '_');
+    final value = raw?.toString().toLowerCase().replaceAll(
+      RegExp(r'[\s-]'),
+      '_',
+    );
     switch (value) {
       case 'super_admin':
       case 'superadmin':
@@ -34,8 +37,8 @@ enum AdminRole {
   }
 
   String get storageKey => switch (this) {
-        AdminRole.superAdmin => 'super_admin',
-        AdminRole.libraryManager => 'library_manager',
-        AdminRole.unsupported => 'unsupported',
-      };
+    AdminRole.superAdmin => 'super_admin',
+    AdminRole.libraryManager => 'library_manager',
+    AdminRole.unsupported => 'unsupported',
+  };
 }

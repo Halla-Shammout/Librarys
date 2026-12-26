@@ -37,7 +37,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       _errorMessage = null;
     });
     try {
-      await ref.read(authControllerProvider.notifier).login(
+      await ref
+          .read(authControllerProvider.notifier)
+          .login(
             phone: _phoneController.text,
             password: _passwordController.text,
           );
@@ -63,7 +65,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Align(
               alignment: Alignment.topCenter,
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 72),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 72,
+                ),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 430),
                   child: Card(
@@ -82,25 +87,39 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 color: scheme.primaryContainer,
                                 borderRadius: BorderRadius.circular(16),
                               ),
-                              child: Icon(Icons.local_library_outlined,
-                                  color: scheme.onPrimaryContainer, size: 30),
+                              child: Icon(
+                                Icons.local_library_outlined,
+                                color: scheme.onPrimaryContainer,
+                                size: 30,
+                              ),
                             ),
                             const SizedBox(height: 20),
-                            Text(s.loginTitle, style: text.headlineSmall,
-                                textAlign: TextAlign.center),
+                            Text(
+                              s.loginTitle,
+                              style: text.headlineSmall,
+                              textAlign: TextAlign.center,
+                            ),
                             const SizedBox(height: 8),
-                            Text(s.loginSubtitle,
-                                style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                                textAlign: TextAlign.center),
+                            Text(
+                              s.loginSubtitle,
+                              style: text.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
                             const SizedBox(height: 28),
                             AppTextField(
                               label: s.phone,
                               hint: s.phoneHint,
                               controller: _phoneController,
                               keyboardType: TextInputType.phone,
-                              autofillHints: const [AutofillHints.telephoneNumber],
+                              autofillHints: const [
+                                AutofillHints.telephoneNumber,
+                              ],
                               textInputAction: TextInputAction.next,
-                              validator: (v) => (v == null || v.trim().isEmpty) ? s.requiredField : null,
+                              validator: (v) => (v == null || v.trim().isEmpty)
+                                  ? s.requiredField
+                                  : null,
                             ),
                             const SizedBox(height: 16),
                             AppTextField(
@@ -111,11 +130,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               autofillHints: const [AutofillHints.password],
                               onFieldSubmitted: (_) => _submit(),
                               suffixIcon: IconButton(
-                                tooltip: _obscure ? s.showPassword : s.hidePassword,
-                                onPressed: () => setState(() => _obscure = !_obscure),
-                                icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                                tooltip: _obscure
+                                    ? s.showPassword
+                                    : s.hidePassword,
+                                onPressed: () =>
+                                    setState(() => _obscure = !_obscure),
+                                icon: Icon(
+                                  _obscure
+                                      ? Icons.visibility_outlined
+                                      : Icons.visibility_off_outlined,
+                                ),
                               ),
-                              validator: (v) => (v == null || v.isEmpty) ? s.requiredField : null,
+                              validator: (v) => (v == null || v.isEmpty)
+                                  ? s.requiredField
+                                  : null,
                             ),
                             if (_errorMessage != null) ...[
                               const SizedBox(height: 16),
@@ -127,12 +155,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 ),
                                 child: Row(
                                   children: [
-                                    Icon(Icons.error_outline, size: 18, color: scheme.onErrorContainer),
+                                    Icon(
+                                      Icons.error_outline,
+                                      size: 18,
+                                      color: scheme.onErrorContainer,
+                                    ),
                                     const SizedBox(width: 10),
                                     Expanded(
                                       child: Text(
                                         _errorMessage!,
-                                        style: TextStyle(color: scheme.onErrorContainer),
+                                        style: TextStyle(
+                                          color: scheme.onErrorContainer,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -163,15 +197,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 children: [
                   IconButton(
                     tooltip: s.language,
-                    onPressed: () => ref.read(localeControllerProvider.notifier).toggle(),
+                    onPressed: () =>
+                        ref.read(localeControllerProvider.notifier).toggle(),
                     icon: const Icon(Icons.translate),
                   ),
                   IconButton(
                     tooltip: s.theme,
-                    onPressed: () => ref.read(themeModeControllerProvider.notifier).toggle(),
-                    icon: Icon(ref.watch(themeModeControllerProvider) == ThemeMode.dark
-                        ? Icons.light_mode_outlined
-                        : Icons.dark_mode_outlined),
+                    onPressed: () =>
+                        ref.read(themeModeControllerProvider.notifier).toggle(),
+                    icon: Icon(
+                      ref.watch(themeModeControllerProvider) == ThemeMode.dark
+                          ? Icons.light_mode_outlined
+                          : Icons.dark_mode_outlined,
+                    ),
                   ),
                 ],
               ),
@@ -183,7 +221,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Text(
                 '${s.apiBaseUrlNote}${ApiConfig.baseUrl}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
+                style: TextStyle(
+                  fontSize: 11,
+                  color: scheme.onSurfaceVariant.withValues(alpha: 0.7),
+                ),
               ),
             ),
           ],

@@ -113,14 +113,18 @@ class _LibraryFormDialogState extends State<LibraryFormDialog> {
               ],
             ),
             const SizedBox(height: 18),
-            Text(s.arabicContent, style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              s.arabicContent,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const SizedBox(height: 10),
             AppTextField(
               label: s.arabicName,
               controller: _arName,
               textInputAction: TextInputAction.next,
               validator: (v) {
-                if ((v?.trim().isEmpty ?? true) && _enName.text.trim().isEmpty) {
+                if ((v?.trim().isEmpty ?? true) &&
+                    _enName.text.trim().isEmpty) {
                   return s.requiredField;
                 }
                 return null;
@@ -133,7 +137,10 @@ class _LibraryFormDialogState extends State<LibraryFormDialog> {
               maxLines: 2,
             ),
             const SizedBox(height: 18),
-            Text(s.englishContent, style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              s.englishContent,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const SizedBox(height: 10),
             AppTextField(
               label: s.englishName,
@@ -150,7 +157,10 @@ class _LibraryFormDialogState extends State<LibraryFormDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(onPressed: () => Navigator.pop(context), child: Text(s.cancel)),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(s.cancel),
+                ),
                 const SizedBox(width: 8),
                 AppButton(
                   label: s.create,

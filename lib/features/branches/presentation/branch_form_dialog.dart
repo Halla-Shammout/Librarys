@@ -45,7 +45,15 @@ class _BranchFormDialogState extends State<BranchFormDialog> {
 
   @override
   void dispose() {
-    for (final c in [_phone, _lat, _lng, _arName, _arAddress, _enName, _enAddress]) {
+    for (final c in [
+      _phone,
+      _lat,
+      _lng,
+      _arName,
+      _arAddress,
+      _enName,
+      _enAddress,
+    ]) {
       c.dispose();
     }
     super.dispose();
@@ -111,11 +119,16 @@ class _BranchFormDialogState extends State<BranchFormDialog> {
                   child: AppTextField(
                     label: s.latitude,
                     controller: _lat,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                      signed: true,
+                    ),
                     validator: (v) =>
-                        (v != null && v.trim().isNotEmpty && _parseDouble(v) == null)
-                            ? s.latitude
-                            : null,
+                        (v != null &&
+                            v.trim().isNotEmpty &&
+                            _parseDouble(v) == null)
+                        ? s.latitude
+                        : null,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -123,23 +136,32 @@ class _BranchFormDialogState extends State<BranchFormDialog> {
                   child: AppTextField(
                     label: s.longitude,
                     controller: _lng,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                      signed: true,
+                    ),
                     validator: (v) =>
-                        (v != null && v.trim().isNotEmpty && _parseDouble(v) == null)
-                            ? s.longitude
-                            : null,
+                        (v != null &&
+                            v.trim().isNotEmpty &&
+                            _parseDouble(v) == null)
+                        ? s.longitude
+                        : null,
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 18),
-            Text(s.arabicContent, style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              s.arabicContent,
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const SizedBox(height: 10),
             AppTextField(
               label: s.arabicName,
               controller: _arName,
               validator: (v) {
-                if ((v?.trim().isEmpty ?? true) && _enName.text.trim().isEmpty) {
+                if ((v?.trim().isEmpty ?? true) &&
+                    _enName.text.trim().isEmpty) {
                   return s.requiredField;
                 }
                 return null;
@@ -152,12 +174,12 @@ class _BranchFormDialogState extends State<BranchFormDialog> {
               maxLines: 2,
             ),
             const SizedBox(height: 18),
-            Text(s.englishContent, style: Theme.of(context).textTheme.titleSmall),
-            const SizedBox(height: 10),
-            AppTextField(
-              label: s.englishName,
-              controller: _enName,
+            Text(
+              s.englishContent,
+              style: Theme.of(context).textTheme.titleSmall,
             ),
+            const SizedBox(height: 10),
+            AppTextField(label: s.englishName, controller: _enName),
             const SizedBox(height: 12),
             AppTextField(
               label: s.englishAddress,
@@ -168,7 +190,10 @@ class _BranchFormDialogState extends State<BranchFormDialog> {
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
-                TextButton(onPressed: () => Navigator.pop(context), child: Text(s.cancel)),
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(s.cancel),
+                ),
                 const SizedBox(width: 8),
                 AppButton(
                   label: s.create,

@@ -25,8 +25,10 @@ class AppStrings {
 
   String get appName => _t('إدارة المكتبات', 'Library Admin');
   String get loginTitle => _t('تسجيل الدخول', 'Sign in');
-  String get loginSubtitle =>
-      _t('لوحة تحكم المدير العام ومدير المكتبة', 'Super Admin & Library Manager dashboard');
+  String get loginSubtitle => _t(
+    'لوحة تحكم المدير العام ومدير المكتبة',
+    'Super Admin & Library Manager dashboard',
+  );
   String get phone => _t('رقم الهاتف', 'Phone number');
   String get password => _t('كلمة المرور', 'Password');
   String get phoneHint => _t('مثال: 0991234567', 'e.g. 0991234567');
@@ -64,8 +66,10 @@ class AppStrings {
   String get inactive => _t('غير نشط', 'Inactive');
   String get activate => _t('تفعيل', 'Activate');
   String get deactivate => _t('تعطيل', 'Deactivate');
-  String get confirmActivate => _t('هل تريد تفعيل هذا العنصر؟', 'Activate this item?');
-  String get confirmDeactivate => _t('هل تريد تعطيل هذا العنصر؟', 'Deactivate this item?');
+  String get confirmActivate =>
+      _t('هل تريد تفعيل هذا العنصر؟', 'Activate this item?');
+  String get confirmDeactivate =>
+      _t('هل تريد تعطيل هذا العنصر؟', 'Deactivate this item?');
 
   String get name => _t('الاسم', 'Name');
   String get description => _t('الوصف', 'Description');
@@ -76,7 +80,8 @@ class AppStrings {
   String get arabicName => _t('الاسم بالعربية', 'Arabic name');
   String get englishName => _t('الاسم بالإنجليزية', 'English name');
   String get arabicDescription => _t('الوصف بالعربية', 'Arabic description');
-  String get englishDescription => _t('الوصف بالإنجليزية', 'English description');
+  String get englishDescription =>
+      _t('الوصف بالإنجليزية', 'English description');
   String get arabicAddress => _t('العنوان بالعربية', 'Arabic address');
   String get englishAddress => _t('العنوان بالإنجليزية', 'English address');
   String get latitude => _t('خط العرض', 'Latitude');
@@ -85,30 +90,43 @@ class AppStrings {
   String get location => _t('الموقع', 'Location');
 
   String get assignManager => _t('تعيين مدير', 'Assign manager');
-  String get assignLibraryManager => _t('تعيين مدير مكتبة', 'Assign library manager');
-  String get assignBranchManager => _t('تعيين مدير فرع', 'Assign branch manager');
+  String get assignLibraryManager =>
+      _t('تعيين مدير مكتبة', 'Assign library manager');
+  String get assignBranchManager =>
+      _t('تعيين مدير فرع', 'Assign branch manager');
   String get firstName => _t('الاسم الأول', 'First name');
   String get lastName => _t('اسم العائلة', 'Last name');
   String get managerPassword => _t('كلمة مرور المدير', 'Manager password');
   String get managerCredentials =>
       _t('بيانات حساب المدير', 'Manager account details');
 
-  String get libraryCreated => _t('تم إنشاء المكتبة بنجاح', 'Library created successfully');
-  String get libraryStatusUpdated => _t('تم تحديث حالة المكتبة', 'Library status updated');
-  String get libraryManagerAssigned =>
-      _t('تم تعيين مدير المكتبة بنجاح', 'Library manager assigned successfully');
-  String get branchCreated => _t('تم إنشاء الفرع بنجاح', 'Branch created successfully');
-  String get branchStatusUpdated => _t('تم تحديث حالة الفرع', 'Branch status updated');
+  String get libraryCreated =>
+      _t('تم إنشاء المكتبة بنجاح', 'Library created successfully');
+  String get libraryStatusUpdated =>
+      _t('تم تحديث حالة المكتبة', 'Library status updated');
+  String get libraryManagerAssigned => _t(
+    'تم تعيين مدير المكتبة بنجاح',
+    'Library manager assigned successfully',
+  );
+  String get branchCreated =>
+      _t('تم إنشاء الفرع بنجاح', 'Branch created successfully');
+  String get branchStatusUpdated =>
+      _t('تم تحديث حالة الفرع', 'Branch status updated');
   String get branchManagerAssigned =>
       _t('تم تعيين مدير الفرع بنجاح', 'Branch manager assigned successfully');
 
   String get noLibraries => _t('لا توجد مكتبات بعد', 'No libraries yet');
-  String get noLibrariesSubtitle =>
-      _t('ابدأ بإضافة أول مكتبة من الزر أعلاه', 'Start by adding your first library above');
+  String get noLibrariesSubtitle => _t(
+    'ابدأ بإضافة أول مكتبة من الزر أعلاه',
+    'Start by adding your first library above',
+  );
   String get noBranches => _t('لا توجد فروع بعد', 'No branches yet');
-  String get noBranchesSubtitle =>
-      _t('ابدأ بإضافة أول فرع من الزر أعلاه', 'Start by adding your first branch above');
-  String get noSearchResults => _t('لا توجد نتائج مطابقة', 'No matching results');
+  String get noBranchesSubtitle => _t(
+    'ابدأ بإضافة أول فرع من الزر أعلاه',
+    'Start by adding your first branch above',
+  );
+  String get noSearchResults =>
+      _t('لا توجد نتائج مطابقة', 'No matching results');
 
   String get errorTitle => _t('حدث خطأ', 'Something went wrong');
   String get retry => _t('إعادة المحاولة', 'Retry');
@@ -119,9 +137,10 @@ class AppStrings {
   String get systemTheme => _t('تلقائي', 'System');
   String get language => _t('اللغة', 'Language');
   String get unauthorizedTitle => _t('غير مصرح بالدخول', 'Access denied');
-  String get unauthorizedDesc =>
-      _t('هذا الحساب لا يملك صلاحية الدخول إلى لوحة الإدارة هذه.',
-          'This account is not allowed to access this dashboard.');
+  String get unauthorizedDesc => _t(
+    'هذا الحساب لا يملك صلاحية الدخول إلى لوحة الإدارة هذه.',
+    'This account is not allowed to access this dashboard.',
+  );
 }
 
 /// Persisted locale state; drives both `MaterialApp.locale` and `AppStrings`.
@@ -138,9 +157,12 @@ class LocaleController extends Notifier<Locale> {
   }
 
   Future<void> toggle() async {
-    await setLocale(state.languageCode == 'ar' ? const Locale('en') : const Locale('ar'));
+    await setLocale(
+      state.languageCode == 'ar' ? const Locale('en') : const Locale('ar'),
+    );
   }
 }
 
-final localeControllerProvider =
-    NotifierProvider<LocaleController, Locale>(LocaleController.new);
+final localeControllerProvider = NotifierProvider<LocaleController, Locale>(
+  LocaleController.new,
+);
