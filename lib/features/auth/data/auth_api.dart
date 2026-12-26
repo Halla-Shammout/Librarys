@@ -26,7 +26,7 @@ class AuthApi {
   final ApiClient _client;
 
   Future<AuthResult> login({required String phone, required String password}) async {
-    final response = await _client.dio.post(
+    final response = await _client.post(
       '/api/dashboard/login',
       data: {'phone': phone, 'password': password},
     );
@@ -65,7 +65,7 @@ class AuthApi {
   }
 
   Future<void> logout() async {
-    await _client.dio.post('/api/dashboard/logout');
+    await _client.post('/api/dashboard/logout');
   }
 }
 

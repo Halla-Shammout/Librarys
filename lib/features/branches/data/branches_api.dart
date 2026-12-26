@@ -11,7 +11,7 @@ class BranchesApi {
   final ApiClient _client;
 
   Future<List<BranchModel>> list() async {
-    final response = await _client.dio.get('/api/dashboard/branches');
+    final response = await _client.get('/api/dashboard/branches');
     return asMapList(response.data).map(BranchModel.fromJson).toList();
   }
 
@@ -21,7 +21,7 @@ class BranchesApi {
     required double? longitude,
     required List<Map<String, String>> translations,
   }) async {
-    await _client.dio.post('/api/dashboard/branches', data: {
+    await _client.post('/api/dashboard/branches', data: {
       if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
       'latitude': ?latitude,
       'longitude': ?longitude,
@@ -30,7 +30,7 @@ class BranchesApi {
   }
 
   Future<void> setActive(int branchId, bool isActive) async {
-    await _client.dio.patch(
+    await _client.patch(
       '/api/dashboard/branches/$branchId',
       data: {'is_active': isActive},
     );
@@ -43,7 +43,7 @@ class BranchesApi {
     required String phone,
     required String password,
   }) async {
-    await _client.dio.post('/api/dashboard/branch-managers', data: {
+    await _client.post('/api/dashboard/branch-managers', data: {
       'first_name': firstName.trim(),
       'last_name': lastName.trim(),
       'phone': phone.trim(),

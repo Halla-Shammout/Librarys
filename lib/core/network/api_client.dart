@@ -35,16 +35,6 @@ class ApiClient {
           }
           handler.next(options);
         },
-        onError: (error, handler) {
-          handler.reject(
-            DioException(
-              requestOptions: error.requestOptions,
-              response: error.response,
-              type: error.type,
-              error: _mapError(error),
-            ),
-          );
-        },
       ),
     );
 
@@ -54,6 +44,24 @@ class ApiClient {
   }
 
   late final Dio dio;
+
+  /// Wraps every request so the UI always receives a normalized `ApiException`.
+  Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) =>
+      _guard(() => dio.get(path, queryParameters: queryParameters));
+
+  Future<Response> post(String path, {Object? data}) =>
+      _guard(() => dio.post(path, data: data));
+
+  Future<Response> patch(String path, {Object? data}) =>
+      _guard(() => dio.patch(path, data: data));
+
+  Future<Response> _guard(Future<Response> Function() request) async {
+    try {
+      return await request();
+    } on DioException catch (e) {
+      throw _mapError(e);
+    }
+  }
 
   ApiException _mapError(DioException error) {
     final response = error.response;

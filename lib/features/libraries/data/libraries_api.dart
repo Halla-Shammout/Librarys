@@ -10,7 +10,7 @@ class LibrariesApi {
   final ApiClient _client;
 
   Future<List<LibraryModel>> list() async {
-    final response = await _client.dio.get('/api/dashboard/admin/libraries');
+    final response = await _client.get('/api/dashboard/admin/libraries');
     return asMapList(response.data).map(LibraryModel.fromJson).toList();
   }
 
@@ -24,13 +24,13 @@ class LibrariesApi {
       if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
       if (email != null && email.trim().isNotEmpty) 'email': email.trim(),
     };
-    final response = await _client.dio.post('/api/dashboard/admin/libraries', data: body);
+    final response = await _client.post('/api/dashboard/admin/libraries', data: body);
     final map = asMap(response.data);
     return map.isEmpty ? LibraryModel.fromJson(body) : LibraryModel.fromJson(map);
   }
 
   Future<void> setActive(int libraryId, bool isActive) async {
-    await _client.dio.patch(
+    await _client.patch(
       '/api/dashboard/admin/libraries/$libraryId',
       data: {'is_active': isActive},
     );
@@ -43,7 +43,7 @@ class LibrariesApi {
     required String phone,
     required String password,
   }) async {
-    await _client.dio.post(
+    await _client.post(
       '/api/dashboard/admin/libraries/$libraryId/manager',
       data: {
         'first_name': firstName.trim(),
