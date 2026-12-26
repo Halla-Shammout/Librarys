@@ -6,6 +6,7 @@ use App\Http\Controllers\Dashboard\AuthorController;
 use App\Http\Controllers\Dashboard\BookController;
 use App\Http\Controllers\Dashboard\BorrowingSettingController;
 use App\Http\Controllers\Dashboard\CategoryController;
+use App\Http\Controllers\Dashboard\InventoryController;
 use App\Http\Controllers\Dashboard\LibraryBranchController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\PaymentController;
@@ -23,7 +24,12 @@ Route::middleware([
 ])->group(function () {
     Route::get('/authors', [AuthorController::class, 'index']);
     Route::post('/authors', [AuthorController::class, 'store']);
+    Route::put('/authors/{author}', [AuthorController::class, 'update']);
+    Route::delete('/authors/{author}', [AuthorController::class, 'destroy']);
     Route::post('/categories', [CategoryController::class, 'store']);
+    Route::put('/categories/{category}', [CategoryController::class, 'update']);
+    Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
+    Route::get('/inventory', [InventoryController::class, 'index']);
 
     Route::get('/books', [BookController::class, 'index']);
     Route::post('/books', [BookController::class, 'store']);
@@ -54,6 +60,7 @@ Route::middleware([
     Route::get('/branches', [LibraryBranchController::class, 'index']);
     Route::post('/branches', [LibraryBranchController::class, 'store']);
     Route::patch('/branches/{branch}', [LibraryBranchController::class, 'update']);
+    Route::get('/branches/{branch}/inventory', [InventoryController::class, 'forLibrary']);
     Route::post('/branch-managers', [LibraryBranchController::class, 'storeManager']);
 });
 
@@ -65,4 +72,5 @@ Route::middleware([
     Route::post('/libraries', [AdminLibraryController::class, 'store']);
     Route::patch('/libraries/{library}', [AdminLibraryController::class, 'update']);
     Route::post('/libraries/{library}/manager', [AdminLibraryController::class, 'storeManager']);
+    Route::get('/branches/{branch}/inventory', [InventoryController::class, 'forAdmin']);
 });
