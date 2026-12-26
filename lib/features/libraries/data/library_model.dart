@@ -1,5 +1,4 @@
 import '../../../core/models/translated_field.dart';
-import '../../../core/network/api_client.dart';
 
 class LibraryModel {
   const LibraryModel({

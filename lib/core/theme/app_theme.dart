@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/app_preferences.dart';
@@ -14,7 +14,6 @@ class AppTheme {
     final scheme = ColorScheme.fromSeed(
       seedColor: seed,
       brightness: brightness,
-      surfaceTintColor: seed.withOpacity(isDark ? 0.14 : 0.06),
     );
 
     return ThemeData(
@@ -28,7 +27,7 @@ class AppTheme {
         color: scheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: scheme.outlineVariant.withOpacity(isDark ? 0.5 : 0.7)),
+          side: BorderSide(color: scheme.outlineVariant.withValues(alpha: isDark ? 0.5 : 0.7)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -67,7 +66,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
       ),
-      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withOpacity(0.6)),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant.withValues(alpha: 0.6)),
       navigationRailTheme: NavigationRailThemeData(
         backgroundColor: scheme.surface,
         indicatorColor: scheme.primaryContainer,

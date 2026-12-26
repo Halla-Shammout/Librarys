@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -176,7 +176,6 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
                 },
               ),
             AsyncData(:final value) => _buildList(value, s, locale, text, scheme),
-            _ => const SizedBox.shrink(),
           },
         ),
       ],
@@ -217,7 +216,7 @@ class _BranchesScreenState extends ConsumerState<BranchesScreen> {
     return ListView.separated(
       padding: const EdgeInsets.only(bottom: 24),
       itemCount: filtered.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, index) {
         final branch = filtered[index];
         final busy = _busyId == branch.id;

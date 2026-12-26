@@ -1,5 +1,4 @@
 import '../../../core/models/translated_field.dart';
-import '../../../core/network/api_client.dart';
 
 class BranchModel {
   const BranchModel({
@@ -30,8 +29,8 @@ class BranchModel {
           ? null
           : (rawLib is int ? rawLib : int.tryParse(rawLib.toString())),
       phone: json['phone']?.toString() ?? '',
-      latitude: double.tryParse((json['latitude'] ?? json['lat'])?.toString()),
-      longitude: double.tryParse((json['longitude'] ?? json['lng'])?.toString()),
+      latitude: double.tryParse((json['latitude'] ?? json['lat'])?.toString() ?? ''),
+      longitude: double.tryParse((json['longitude'] ?? json['lng'])?.toString() ?? ''),
       isActive: isActive,
       translations: json['translations'],
     );

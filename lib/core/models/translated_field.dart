@@ -30,12 +30,12 @@ class TranslatedField {
     required String locale,
     String fallbackLocale = 'ar',
   }) {
-    final index = index(translations);
-    final chosen = index[locale] ?? index[fallbackLocale];
+    final entries = index(translations);
+    final chosen = entries[locale] ?? entries[fallbackLocale];
     if (chosen != null && chosen[field] != null) {
       return chosen[field].toString();
     }
-    for (final value in index.values) {
+    for (final value in entries.values) {
       if (value[field] != null) return value[field].toString();
     }
     return '';

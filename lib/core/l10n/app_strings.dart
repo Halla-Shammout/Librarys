@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/app_preferences.dart';
@@ -14,9 +14,11 @@ class AppStrings {
   static const supportedLocales = [Locale('ar'), Locale('en')];
 
   static AppStrings of(BuildContext context) {
-    return AppStrings(Localizations.localeOf(context).languageCode == 'ar'
-        ? const Locale('ar')
-        : const Locale('en'));
+    final locale = Localizations.maybeLocaleOf(context);
+    final isAr = locale != null
+        ? locale.languageCode == 'ar'
+        : Directionality.of(context) == TextDirection.rtl;
+    return AppStrings(isAr ? const Locale('ar') : const Locale('en'));
   }
 
   String _t(String ar, String en) => isArabic ? ar : en;
@@ -34,6 +36,8 @@ class AppStrings {
   String get showPassword => _t('إظهار كلمة المرور', 'Show password');
   String get hidePassword => _t('إخفاء كلمة المرور', 'Hide password');
   String get logout => _t('تسجيل الخروج', 'Sign out');
+  String get logoutConfirm =>
+      _t('هل أنت متأكد من تسجيل الخروج؟', 'Are you sure you want to sign out?');
   String get requiredField => _t('هذا الحقل مطلوب', 'This field is required');
   String get passwordMismatch =>
       _t('كلمتا المرور غير متطابقتين', 'Passwords do not match');

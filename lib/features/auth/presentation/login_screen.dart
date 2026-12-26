@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/config/api_config.dart';
@@ -183,7 +183,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Text(
                 '${s.apiBaseUrlNote}${ApiConfig.baseUrl}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant.withOpacity(0.7)),
+                style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant.withValues(alpha: 0.7)),
               ),
             ),
           ],

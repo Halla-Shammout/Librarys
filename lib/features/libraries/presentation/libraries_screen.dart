@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/app_strings.dart';
@@ -174,7 +174,6 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
                 },
               ),
             AsyncData(:final value) => _buildList(value, s, locale, text, scheme),
-            _ => const SizedBox.shrink(),
           },
         ),
       ],
@@ -215,7 +214,7 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
     return ListView.separated(
       padding: const EdgeInsets.only(bottom: 24),
       itemCount: filtered.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (_, index) {
         final lib = filtered[index];
         final busy = _busyId == lib.id;
@@ -252,11 +251,11 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
                         runSpacing: 4,
                         children: [
                           if (lib.phone.isNotEmpty)
-                            _InfoLine(icon: Icons.phone_outlined, text: lib.phone),
+                            InfoLine(icon: Icons.phone_outlined, text: lib.phone),
                           if (lib.email.isNotEmpty)
-                            _InfoLine(icon: Icons.mail_outline, text: lib.email),
+                            InfoLine(icon: Icons.mail_outline, text: lib.email),
                           if (description.isNotEmpty)
-                            _InfoLine(icon: Icons.notes_outlined, text: description),
+                            InfoLine(icon: Icons.notes_outlined, text: description),
                         ],
                       ),
                     ],
@@ -290,33 +289,6 @@ class _LibrariesScreenState extends ConsumerState<LibrariesScreen> {
           ),
         );
       },
-    );
-  }
-}
-
-class _InfoLine extends StatelessWidget {
-  const _InfoLine({required this.icon, required this.text});
-
-  final IconData icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 14, color: scheme.onSurfaceVariant),
-        const SizedBox(width: 4),
-        ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 320),
-          child: Text(
-            text,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
-            overflow: TextOverflow.ellipsis,
-          ),
-        ),
-      ],
     );
   }
 }

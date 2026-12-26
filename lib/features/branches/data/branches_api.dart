@@ -23,8 +23,8 @@ class BranchesApi {
   }) async {
     await _client.dio.post('/api/dashboard/branches', data: {
       if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
-      if (latitude != null) 'latitude': latitude,
-      if (longitude != null) 'longitude': longitude,
+      'latitude': ?latitude,
+      'longitude': ?longitude,
       'translations': translations,
     });
   }
