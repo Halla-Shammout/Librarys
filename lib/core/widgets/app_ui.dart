@@ -131,6 +131,34 @@ class StatusChip extends StatelessWidget {
   }
 }
 
+class InfoLine extends StatelessWidget {
+  const InfoLine({super.key, required this.icon, required this.text, this.maxWidth = 320});
+
+  final IconData icon;
+  final String text;
+  final double maxWidth;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 14, color: scheme.onSurfaceVariant),
+        const SizedBox(width: 4),
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: maxWidth),
+          child: Text(
+            text,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class StatePlaceholder extends StatelessWidget {
   const StatePlaceholder({
     super.key,
